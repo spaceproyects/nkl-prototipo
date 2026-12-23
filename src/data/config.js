@@ -3,7 +3,7 @@ export const STORE = {
   name: "NKL",
   // Formato internacional sin "+" ni espacios: 57 + número.
   // CONFIRMAR con Nicolás que este es el WhatsApp donde recibe pedidos.
-  whatsapp: "573181703367",
+  whatsapp: "573226828765",
 }
 
 export const PAYMENT_METHODS = [

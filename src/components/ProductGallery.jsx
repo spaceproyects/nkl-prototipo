@@ -5,7 +5,7 @@ import { useRef, useState } from "react"
 //  - Miniaturas debajo para saltar a cualquier foto.
 //  - Lupa en computador: al pasar el mouse la foto se agranda 2x y sigue
 //    al cursor, como en las tiendas grandes.
-function ProductGallery({ images, alt, imageFit = "object-cover", imagePosition = "center", badge }) {
+function ProductGallery({ images, alt, imageFit = "object-cover", imagePosition = "center", badge, overlay }) {
   const trackRef = useRef(null)
   const [index, setIndex] = useState(0)
   const [zoom, setZoom] = useState(null) // { x, y } en % o null
@@ -45,7 +45,7 @@ function ProductGallery({ images, alt, imageFit = "object-cover", imagePosition 
           if (e.key === "ArrowRight") goTo(index + 1)
           if (e.key === "ArrowLeft") goTo(index - 1)
         }}
-        className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-neutral-800"
+        className="group relative aspect-[6/7] overflow-hidden bg-neutral-900 sm:aspect-[4/5] sm:rounded-2xl sm:ring-1 sm:ring-neutral-800"
       >
         <div
           ref={trackRef}
@@ -84,7 +84,8 @@ function ProductGallery({ images, alt, imageFit = "object-cover", imagePosition 
           ))}
         </div>
 
-        {badge && <div className="pointer-events-none absolute top-3 left-3">{badge}</div>}
+        {badge && <div className="pointer-events-none absolute top-3 left-3 hidden sm:block">{badge}</div>}
+        {overlay}
 
         {total > 1 && (
           <>
@@ -94,20 +95,20 @@ function ProductGallery({ images, alt, imageFit = "object-cover", imagePosition 
                 type="button"
                 onClick={() => goTo(index + step)}
                 aria-label={label}
-                className={`absolute ${side} top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-3xl leading-none text-neutral-950 shadow-lg transition-all hover:scale-110 hover:bg-amber-400 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100`}
+                className={`absolute ${side} top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-3xl leading-none text-neutral-950 shadow-lg transition-all hover:scale-110 hover:bg-amber-400 max-sm:hidden md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100`}
               >
                 {arrow}
               </button>
             ))}
-            <span aria-live="polite" className="absolute right-3 bottom-3 rounded-full bg-neutral-950/80 px-3 py-1 text-xs font-semibold text-white">
-              {index + 1} / {total}
+            <span aria-live="polite" className="absolute right-3 bottom-3 rounded-full bg-neutral-950/70 px-3 py-1 text-sm font-semibold tabular-nums text-white">
+              {index + 1}/{total}
             </span>
           </>
         )}
       </div>
 
       {total > 1 && (
-        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
+        <div className="no-scrollbar mt-3 hidden gap-2 sm:flex overflow-x-auto pb-1">
           {images.map((src, i) => (
             <button
               key={src}

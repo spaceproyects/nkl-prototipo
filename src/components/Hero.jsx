@@ -8,16 +8,27 @@ function Hero() {
   const suppressSwipeClick = useRef(false)
   const total = slides.length
 
+  // Mientras la persona toca el carrusel, no avanza solo.
+  const [paused, setPaused] = useState(false)
+
+  // Con "reducir movimiento" en el celular (muchos lo activan con el ahorro de
+  // batería), la foto cambia sin desvanecerse, pero el carrusel sigue avanzando.
+  const [reduceMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+
   const goTo = useCallback((i) => setIndex((i + total) % total), [total])
   const next = useCallback(() => goTo(index + 1), [goTo, index])
   const prev = useCallback(() => goTo(index - 1), [goTo, index])
 
   const handleTouchStart = (event) => {
+    setPaused(true)
     const touch = event.touches[0]
     touchStart.current = { x: touch.clientX, y: touch.clientY }
   }
 
   const handleTouchEnd = (event) => {
+    setPaused(false)
     if (!touchStart.current) return
 
     const touch = event.changedTouches[0]
@@ -36,17 +47,20 @@ function Hero() {
     }, 400)
   }
 
-  // Avanza sola cada 6 segundos, solo si hay más de una diapositiva
+  // Avanza sola cada 6 segundos, solo si hay más de una diapositiva.
+  // El conteo vuelve a empezar cada vez que cambia la diapositiva (también al
+  // deslizar con el dedo o tocar las flechas).
   useEffect(() => {
-    if (total <= 1) return
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (prefersReducedMotion) return
-    // "Detener animaciones" del panel de accesibilidad pausa el carrusel.
+    if (total <= 1 || paused) return
     const id = setInterval(() => {
-      if (!document.documentElement.classList.contains("a11y-no-motion")) next()
+      // "Detener animaciones" del panel de accesibilidad lo deja quieto,
+      // y no avanza mientras la página no está a la vista.
+      if (document.documentElement.classList.contains("a11y-no-motion")) return
+      if (document.visibilityState === "hidden") return
+      next()
     }, 6000)
     return () => clearInterval(id)
-  }, [next, total])
+  }, [next, total, paused])
 
   const slide = slides[index]
 
@@ -55,6 +69,7 @@ function Hero() {
       className="relative flex h-[min(58svh,480px)] min-h-[360px] touch-pan-y items-end overflow-hidden bg-neutral-900 sm:h-[75vh] sm:min-h-[480px] sm:items-center"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={() => setPaused(false)}
       onClickCapture={(event) => {
         if (!suppressSwipeClick.current) return
         event.preventDefault()
@@ -67,7 +82,7 @@ function Hero() {
           key={s.image}
           src={s.image}
           alt=""
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+          className={`absolute inset-0 h-full w-full object-cover ${reduceMotion ? "" : "transition-opacity duration-700"} ${
             i === index ? "opacity-60" : "opacity-0"
           }`}
         />

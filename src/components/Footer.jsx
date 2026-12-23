@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import FAQLink from "./FAQLink"
-import logo from "../assets/images/nkl-logo.png"
+import logo from "../assets/nkl-logo.png"
 import { STORE, PAYMENT_METHODS } from "../data/config"
 import { BUSINESS } from "../data/legalConfig"
 
@@ -191,9 +191,6 @@ function Footer() {
           <FAQLink className="underline hover:text-amber-400">
             Preguntas frecuentes
           </FAQLink>
-          <Link to="/nosotros" className="underline hover:text-amber-400">
-            Nosotros y el proyecto
-          </Link>
         </nav>
         <p className="mt-4 text-xs text-neutral-400">
           {BUSINESS.legalName} — {BUSINESS.brandName} · NIT/CC: {BUSINESS.taxId} · {BUSINESS.address}

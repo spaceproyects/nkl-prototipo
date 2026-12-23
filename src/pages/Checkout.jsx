@@ -1,9 +1,10 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import FAQLink from "../components/FAQLink"
 import { useProducts } from "../context/ProductsContext"
 import { useCart } from "../context/CartContext"
 import { STORE, PAYMENT_METHODS } from "../data/config"
+import { COLOMBIA } from "../data/colombia"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
 import { formatSize } from "../data/formatSize"
 
@@ -21,7 +22,7 @@ const EMAIL_PATTERN =
   /^[A-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)+[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])$/i
 
 // Orden en que aparecen los campos en el formulario (para llevar al primer error).
-const FIELD_ORDER = ["name", "phone", "email", "city", "address", "terms"]
+const FIELD_ORDER = ["name", "phone", "email", "department", "city", "address", "terms"]
 
 function isValidColombianPhone(value) {
   const digits = value.replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, "")
@@ -66,7 +67,7 @@ function buildMessage(detailed, total, form, payment) {
     `Nombre: ${form.name.trim()}`,
     `Teléfono: ${form.phone.trim()}`,
     `Correo: ${form.email.trim()}`,
-    `Ciudad: ${form.city.trim()}`,
+    `Ciudad: ${form.city === form.department ? form.city : `${form.city}, ${form.department}`}`,
     `Dirección: ${form.address.trim()}`,
     form.notes.trim() ? `Observaciones: ${form.notes.trim()}` : null,
     "",
@@ -86,6 +87,7 @@ function Checkout() {
     name: "",
     phone: "",
     email: "",
+    department: "",
     city: "",
     address: "",
     notes: "",
@@ -94,6 +96,11 @@ function Checkout() {
   const [errors, setErrors] = useState({})
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [waUrl, setWaUrl] = useState(null)
+
+  // Al enviar el pedido, la pantalla de «Casi listo» se muestra desde arriba.
+  useEffect(() => {
+    if (waUrl) window.scrollTo({ top: 0 })
+  }, [waUrl])
 
   const detailed = items
     .map((item) => {
@@ -105,7 +112,23 @@ function Checkout() {
   const total = detailed.reduce((sum, i) => sum + i.product.price * i.quantity, 0)
   const payment = PAYMENT_METHODS.find((m) => m.id === form.payment)
 
-  const update = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }))
+  // Al corregir una casilla se quita su aviso rojo.
+  const clearErrors = (...fields) =>
+    setErrors((prev) => Object.fromEntries(Object.entries(prev).filter(([key]) => !fields.includes(key))))
+
+  const update = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }))
+    clearErrors(field)
+  }
+
+  // Al cambiar de departamento se borra la ciudad, porque cambia la lista.
+  // Si solo tiene una (Bogotá), queda elegida de una vez.
+  const updateDepartment = (e) => {
+    const department = e.target.value
+    const cities = COLOMBIA[department] ?? []
+    setForm((prev) => ({ ...prev, department, city: cities.length === 1 ? cities[0] : "" }))
+    clearErrors("department", "city")
+  }
 
   const validate = () => {
     const e = {}
@@ -114,7 +137,8 @@ function Checkout() {
       e.phone = "Ingresa un celular colombiano válido de 10 dígitos que empiece por 3"
     }
     if (!EMAIL_PATTERN.test(form.email.trim())) e.email = "Escribe un correo electrónico válido"
-    if (form.city.trim().length < 2) e.city = "Escribe tu ciudad"
+    if (!form.department) e.department = "Elige tu departamento"
+    if (!form.city) e.city = form.department ? "Elige tu ciudad o municipio" : "Elige primero el departamento y luego tu ciudad"
     if (form.address.trim().length < 5) e.address = "Escribe tu dirección completa"
     if (!acceptedTerms) e.terms = "Debes aceptar los términos y la política de privacidad para continuar"
     return e
@@ -209,9 +233,9 @@ function Checkout() {
     <div className="mx-auto max-w-5xl p-3 sm:p-8">
       <Link
         to="/carrito"
-        className="inline-flex items-center gap-2 rounded-full border border-neutral-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-amber-400 hover:text-amber-400"
+        className="btn-volver"
       >
-        ← Volver al carrito
+        <span aria-hidden="true" className="flecha">←</span> Volver al carrito
       </Link>
       <Link
         to={lastViewedProductPath ?? "/#catalogo"}
@@ -237,13 +261,27 @@ function Checkout() {
           </Field>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <Field id="city" label="Ciudad" error={errors.city}>
-              <input id="city" autoComplete="address-level2" required aria-invalid={Boolean(errors.city)} aria-describedby={errors.city ? "city-error" : undefined} className={inputClass} value={form.city} onChange={update("city")} placeholder="Ej: Santander de Quilichao" />
+            <Field id="department" label="Departamento" error={errors.department}>
+              <select id="department" autoComplete="address-level1" required aria-invalid={Boolean(errors.department)} aria-describedby={errors.department ? "department-error" : undefined} className={inputClass} value={form.department} onChange={updateDepartment}>
+                <option value="">Elige tu departamento</option>
+                {Object.keys(COLOMBIA).map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </select>
             </Field>
-            <Field id="address" label="Dirección" error={errors.address}>
-              <input id="address" autoComplete="street-address" required aria-invalid={Boolean(errors.address)} aria-describedby={errors.address ? "address-error" : undefined} className={inputClass} value={form.address} onChange={update("address")} placeholder="Calle, número, barrio" />
+            <Field id="city" label="Ciudad o municipio" error={errors.city}>
+              <select id="city" autoComplete="address-level2" required disabled={!form.department} aria-invalid={Boolean(errors.city)} aria-describedby={errors.city ? "city-error" : undefined} className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-60`} value={form.city} onChange={update("city")}>
+                <option value="">{form.department ? "Elige tu ciudad" : "Primero elige el departamento"}</option>
+                {(COLOMBIA[form.department] ?? []).map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </select>
             </Field>
           </div>
+
+          <Field id="address" label="Dirección" error={errors.address}>
+            <input id="address" autoComplete="street-address" required aria-invalid={Boolean(errors.address)} aria-describedby={errors.address ? "address-error" : undefined} className={inputClass} value={form.address} onChange={update("address")} placeholder="Calle, número, barrio o vereda" />
+          </Field>
 
           <Field id="notes" label="Observaciones (opcional)">
             <textarea
@@ -286,7 +324,10 @@ function Checkout() {
                 aria-invalid={Boolean(errors.terms)}
                 aria-describedby={errors.terms ? "terms-error" : undefined}
                 checked={acceptedTerms}
-                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                onChange={(e) => {
+                  setAcceptedTerms(e.target.checked)
+                  clearErrors("terms")
+                }}
                 className="mt-1 h-4 w-4 shrink-0 rounded border-neutral-600 bg-neutral-900 text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
               />
               <span>

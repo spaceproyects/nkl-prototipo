@@ -12,7 +12,7 @@ export const BUSINESS = {
   brandName: "NKL",
   taxId: "1065443060",
   address: "Cr 17 Calle 12A esquina, local 106, Santander de Quilichao, Cauca, Colombia",
-  whatsapp: "573181703367",
+  whatsapp: "573226828765",
   email: "nklluxury2026@gmail.com",
   lastUpdated: "30 de octubre de 2026",
 }

@@ -29,7 +29,7 @@ function ToastProvider({ children }) {
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[100] sm:bottom-6 flex justify-center px-4 transition-all duration-300 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+var(--buybar,0px)+env(safe-area-inset-bottom))] z-[100] sm:bottom-6 flex justify-center px-4 transition-all duration-300 ${
           message ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
         }`}
       >

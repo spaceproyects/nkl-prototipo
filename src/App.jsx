@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react"
 import { Routes, Route } from "react-router-dom"
 import Header from "./components/Header"
 import ScrollManager from "./components/ScrollManager"
@@ -22,7 +21,6 @@ import AccessibilityPanel from "./components/AccessibilityPanel"
 import RouteAnnouncer from "./components/RouteAnnouncer"
 import AnnouncementBar from "./components/AnnouncementBar"
 
-const About = lazy(() => import("./pages/About"))
 
 function App() {
   return (
@@ -53,7 +51,6 @@ function App() {
             <Route path="/politica-de-cookies" element={<CookiePolicy />} />
             <Route path="/politica-de-reembolso" element={<RefundPolicy />} />
             <Route path="/preguntas-frecuentes" element={<FAQ />} />
-            <Route path="/nosotros" element={<Suspense fallback={<div role="status" className="mx-auto max-w-6xl px-4 py-10 text-neutral-300">Cargando información del proyecto...</div>}><About /></Suspense>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </ProductsGate>

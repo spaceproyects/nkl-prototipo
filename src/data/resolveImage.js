@@ -1,7 +1,8 @@
 // Decide de dónde sale cada foto. En la hoja, la columna "imagen" puede tener:
 //  - un enlace completo (https://...): se usa tal cual;
-//  - el nombre de un archivo: se busca primero en src/assets/optimized-images
-//    y, si no está ahí, en Cloudinary.
+//  - el nombre de un archivo con extensión: se busca primero en
+//    src/assets/optimized-images y, si no está ahí, en Cloudinary;
+//  - el «Public ID» de Cloudinary sin extensión: se pide tal cual a Cloudinary.
 import { CLOUDINARY_CLOUD, PREFER_CLOUDINARY } from "./config"
 
 const found = import.meta.glob("../assets/optimized-images/**/*.{jpg,jpeg,png,JPG,JPEG,PNG}", {
@@ -35,8 +36,15 @@ export function cleanPhotoName(value) {
     .replace("pperfume", "perfume")
 }
 
+const hasExtension = (v) => /\.(jpe?g|png|webp|gif|avif|heic)$/i.test(v)
+
+// Con extensión ("Gorra Roja.jpg") se pide el nombre limpio ("gorra-roja").
+// Sin extensión ("Gorra_Roja_x7k2p") es el «Public ID» que muestra Cloudinary
+// y se usa exactamente como está escrito.
 export function cloudinaryUrl(value, width = 900) {
-  return `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/f_auto,q_auto,w_${width}/${cleanPhotoName(value)}`
+  const v = String(value || "").trim()
+  const id = hasExtension(v) ? cleanPhotoName(v) : v.split("/").map(encodeURIComponent).join("/")
+  return `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/f_auto,q_auto,w_${width}/${id}`
 }
 
 export function resolveImage(value) {

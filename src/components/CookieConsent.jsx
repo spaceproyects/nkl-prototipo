@@ -25,7 +25,7 @@ function CookieConsent() {
   if (!visible) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[90] border-t border-neutral-800 bg-neutral-950/97 px-4 pt-4 pb-[calc(4.25rem+env(safe-area-inset-bottom))] backdrop-blur sm:px-8 sm:pb-4">
+    <div id="aviso-cookies" className="fixed inset-x-0 bottom-0 z-[90] border-t border-neutral-800 bg-neutral-950/97 px-4 pt-4 pb-[calc(4.25rem+var(--letrero,0px)+env(safe-area-inset-bottom))] backdrop-blur sm:px-8 sm:pb-[calc(1rem+var(--letrero,0px))]">
       <div className="mx-auto flex max-w-5xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-neutral-200">
           Usamos únicamente almacenamiento necesario para que tu carrito de

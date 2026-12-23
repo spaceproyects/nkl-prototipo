@@ -19,9 +19,9 @@ function FAQ() {
           state={Number.isFinite(state?.returnScrollY)
             ? { restoreScrollY: state.returnScrollY }
             : undefined}
-          className="inline-flex min-h-11 items-center gap-1 text-sm text-neutral-400 transition-colors hover:text-amber-400"
+          className="btn-volver shrink-0"
         >
-          <span aria-hidden="true">←</span>
+          <span aria-hidden="true" className="flecha">←</span>
           Volver
         </Link>
       </div>

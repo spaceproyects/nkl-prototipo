@@ -10,4 +10,8 @@ export default defineConfig({
       interval: 1000,
     },
   },
+  // Vista previa: permite abrirla con un enlace provisional de Cloudflare.
+  preview: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
 })

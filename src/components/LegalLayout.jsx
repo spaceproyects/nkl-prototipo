@@ -1,16 +1,18 @@
 import { Link } from "react-router-dom"
 import { BUSINESS } from "../data/legalConfig"
+import { useDocumentTitle } from "../hooks/useDocumentTitle"
 
 // Estructura visual compartida por las 4 páginas legales, para que se
 // vean consistentes entre sí sin repetir el mismo encabezado en cada una.
 function LegalLayout({ title, children }) {
+  useDocumentTitle(title)
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-16">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 rounded-full border border-neutral-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-amber-400 hover:text-amber-400"
+        className="btn-volver"
       >
-        ← Volver al inicio
+        <span aria-hidden="true" className="flecha">←</span> Volver al inicio
       </Link>
 
       <h1 className="mt-8 font-display text-4xl uppercase text-white sm:text-5xl">

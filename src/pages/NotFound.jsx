@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import logo from "../assets/images/nkl-logo.png"
+import logo from "../assets/nkl-logo.png"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
 
 function NotFound() {

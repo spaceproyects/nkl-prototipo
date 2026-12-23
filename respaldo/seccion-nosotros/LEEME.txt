@@ -1,0 +1,8 @@
+Sección «Nosotros y el proyecto» (/nosotros), retirada de la tienda el 14/12/2026
+para entregarla al cliente. Contenía la información académica del proyecto
+(equipo, cronograma, requisitos, casos de uso, historias de usuario, diagramas
+y manual de estilo).
+
+Para volver a ponerla: copiar pages/About.jsx a src/pages/ y los archivos de
+components/ a src/components/, y agregar de nuevo la ruta /nosotros en src/App.jsx
+y los enlaces en src/components/Header.jsx y src/components/Footer.jsx.

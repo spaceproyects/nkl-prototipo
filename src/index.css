@@ -7,10 +7,15 @@
 
 html {
   font-size: 17px;
+  /* Fondo oscuro también detrás de la página: así en el celular nunca se
+     ve una franja blanca al final o al estirar la página con el dedo. */
+  background-color: #0a0a0a;
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
+  background-color: #0a0a0a;
 }
 
 @media (max-width: 639px) {
@@ -240,4 +245,50 @@ s {
 @keyframes quick-add-in {
   from { opacity: 0; transform: translateY(16px) scale(0.97); }
   to { opacity: 1; transform: none; }
+}
+
+/* LETRERO DE NETLIFY: el plan gratis pone «Powered by Netlify» en la esquina
+   de abajo a la derecha, encima de todo. Se le reserva su espacio para que no
+   tape «Agregar» ni WhatsApp. Si el letrero no está, no se reserva nada. */
+html:has(#nl-badge-frame) {
+  --letrero: 4rem;
+}
+html:has(#nl-badge-frame) body {
+  padding-bottom: 4rem;
+}
+@media (max-width: 639.98px) {
+  html:has(#nl-badge-frame) {
+    --buybar: 4rem;
+  }
+}
+
+/* FICHA DE PRODUCTO (celular): la barra fija de abajo con el precio y el
+   botón «Agregar» ocupa espacio; los botones flotantes suben por encima de
+   ella y el contenido deja sitio para que no quede tapado. */
+@media (max-width: 639.98px) {
+  html.has-buy-bar,
+  html.has-buy-bar:has(#nl-badge-frame) {
+    --buybar: calc(4.75rem + var(--letrero, 0px));
+  }
+  /* El aviso de cookies tapa la barra: mientras está, los botones flotantes
+     bajan para no quedar encima de su texto. */
+  html.has-buy-bar:has(#aviso-cookies):has(#aviso-cookies) {
+    --buybar: var(--letrero, 0px);
+  }
+  /* Solo en la página de un producto: espacio al final para que la barra
+     no tape el pie de página. */
+  html.on-product-page body,
+  html.on-product-page:has(#nl-badge-frame) body {
+    padding-bottom: calc(4.75rem + var(--letrero, 0px) + env(safe-area-inset-bottom));
+  }
+}
+
+/* BOTÓN «VOLVER»: igual en toda la tienda y fácil de ver (fondo blanco,
+   letra oscura y gruesa). Una persona en pruebas no lo encontraba cuando
+   era solo un borde gris sobre el fondo negro. */
+.btn-volver {
+  @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-neutral-950 shadow-md transition-colors hover:bg-amber-400 focus-visible:bg-amber-400;
+}
+.btn-volver > .flecha {
+  @apply text-lg leading-none;
 }

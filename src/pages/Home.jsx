@@ -280,9 +280,9 @@ function Home() {
             </h1>
             <Link
               to="/#catalogo"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-700 px-4 py-2 text-sm text-neutral-200 transition-colors hover:border-amber-400 hover:text-amber-400"
+              className="btn-volver"
             >
-              <span aria-hidden="true">←</span>
+              <span aria-hidden="true" className="flecha">←</span>
               Volver al inicio
             </Link>
           </div>
@@ -324,9 +324,9 @@ function Home() {
               to={filters.subcategory
                 ? `/?categoria=${encodeURIComponent(filters.category)}#catalogo`
                 : "/#catalogo"}
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-700 px-4 py-2 text-sm text-neutral-200 transition-colors hover:border-amber-400 hover:text-amber-400"
+              className="btn-volver"
             >
-              <span aria-hidden="true">←</span>
+              <span aria-hidden="true" className="flecha">←</span>
               {filters.subcategory ? "Volver a subcategorías" : "Volver al catálogo"}
             </Link>
           ) : hasFilters ? (

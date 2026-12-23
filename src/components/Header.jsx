@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
-import logo from "../assets/images/nkl-logo.png"
+import logo from "../assets/nkl-logo.png"
 import { useCart } from "../context/CartContext"
 import { useFavorites } from "../context/FavoritesContext"
 import SearchPanel from "./SearchPanel"
@@ -86,14 +86,6 @@ function Header() {
           >
             Ofertas
           </Link>
-          <Link
-            to="/nosotros"
-            className={`transition-colors hover:text-amber-400 ${
-              pathname === "/nosotros" ? "text-amber-400" : "text-white"
-            }`}
-          >
-            Nosotros
-          </Link>
         </nav>
 
         <div className="flex items-center gap-0.5 text-white sm:gap-3">
@@ -133,8 +125,7 @@ function Header() {
           <Link to="/?categoria=Hombre#catalogo" onClick={closeMenu} className="rounded-xl bg-neutral-900 px-2 py-3 text-center text-white hover:text-amber-400">Hombre</Link>
           <Link to="/?categoria=Mujer#catalogo" onClick={closeMenu} className="rounded-xl bg-neutral-900 px-2 py-3 text-center text-white hover:text-amber-400">Mujer</Link>
           <Link to="/?categoria=Accesorios#catalogo" onClick={closeMenu} className="rounded-xl bg-neutral-900 px-2 py-3 text-center text-white hover:text-amber-400">Accesorios</Link>
-          <Link to="/nosotros" onClick={closeMenu} className="rounded-xl bg-neutral-900 px-2 py-3 text-center text-white hover:text-amber-400">Nosotros</Link>
-          <Link to="/?oferta=1#catalogo" onClick={closeMenu} className="col-span-2 rounded-xl bg-rose-500 px-2 py-3 text-center text-white hover:bg-rose-400">🔥 Ofertas</Link>
+          <Link to="/?oferta=1#catalogo" onClick={closeMenu} className="rounded-xl bg-rose-500 px-2 py-3 text-center text-white hover:bg-rose-400">🔥 Ofertas</Link>
         </nav>
       )}
       {searchOpen && <SearchPanel onClose={() => setSearchOpen(false)} />}

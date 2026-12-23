@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
-// Panel de accesibilidad: botón flotante (abajo a la izquierda) o atajo
+// Panel de accesibilidad: botón flotante (encima del de WhatsApp) o atajo
 // Alt + A. Cada opción agrega una clase al <html> (ver index.css) y se
 // recuerda en este navegador.
 const STORAGE_KEY = "nkl-accesibilidad"
@@ -186,7 +186,7 @@ function AccessibilityPanel() {
         aria-controls="panel-accesibilidad"
         aria-label={`Opciones de accesibilidad (Alt + A)${activeCount ? `, ${activeCount} activas` : ""}`}
         title="Accesibilidad (Alt + A)"
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-3 z-[95] flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-blue-700 text-white shadow-lg transition-transform hover:scale-105 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14"
+        className="fixed bottom-[calc(4.25rem+var(--buybar,0px)+env(safe-area-inset-bottom))] right-3 z-[95] flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-blue-700 text-white shadow-lg transition-transform hover:scale-105 sm:bottom-[calc(5.5rem+var(--letrero,0px))] sm:right-6 sm:h-14 sm:w-14"
       >
         {/* Símbolo internacional de accesibilidad universal */}
         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -207,7 +207,7 @@ function AccessibilityPanel() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="titulo-accesibilidad"
-          className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-3 z-[95] max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-amber-400 bg-neutral-950 p-4 text-neutral-100 shadow-2xl sm:bottom-24 sm:left-6"
+          className="fixed bottom-[calc(7.5rem+var(--buybar,0px)+env(safe-area-inset-bottom))] right-3 z-[95] max-h-[min(70vh,calc(100dvh-8.5rem-var(--buybar,0px)))] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-amber-400 bg-neutral-950 p-4 text-neutral-100 shadow-2xl sm:bottom-[calc(9.5rem+var(--letrero,0px))] sm:right-6 sm:max-h-[min(70vh,calc(100dvh-10.5rem-var(--letrero,0px)))]"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <h2 id="titulo-accesibilidad" className="text-lg font-bold">Accesibilidad</h2>
